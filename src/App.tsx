@@ -1,5 +1,5 @@
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react'
-import { Download, ImagePlus, RotateCcw, SlidersHorizontal, X } from 'lucide-react'
+import { Download, ImagePlus, RotateCcw, SlidersHorizontal } from 'lucide-react'
 import { blend, cloneRecipe, emptyRecipe, hslKeys, Preset, PresetSection, Recipe } from './model'
 import { renderImage } from './renderer'
 
