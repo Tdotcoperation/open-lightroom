@@ -1,7 +1,7 @@
 import type { Recipe } from './model'
 
 export async function renderImage(source: HTMLImageElement, canvas: HTMLCanvasElement, recipe: Recipe) {
-  const max = 2200; const scale = Math.min(1, max / Math.max(source.naturalWidth, source.naturalHeight)); let sourceWidth = source.naturalWidth; let sourceHeight = source.naturalHeight
+  const max = 1200; const scale = Math.min(1, max / Math.max(source.naturalWidth, source.naturalHeight)); let sourceWidth = source.naturalWidth; let sourceHeight = source.naturalHeight
   const targetRatio = recipe.crop.ratio === 'free' ? sourceWidth / sourceHeight : recipe.crop.ratio.split(':').map(Number).reduce((a,b)=>a/b)
   if (sourceWidth / sourceHeight > targetRatio) sourceWidth = Math.round(sourceHeight * targetRatio); else sourceHeight = Math.round(sourceWidth / targetRatio)
   const sx = Math.round((source.naturalWidth - sourceWidth) / 2), sy = Math.round((source.naturalHeight - sourceHeight) / 2); const width = Math.round(sourceWidth * scale); const height = Math.round(sourceHeight * scale)
